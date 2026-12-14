@@ -1,1 +1,62 @@
+        static void Main(string[] args)
+        {
+            //This game is a number guessing game. The program randomly picks between 1 and 10 and you guess the number. Copilot helped by suggesting the program structure, 
+            //helping create the function, and making sure the program uses loops and conditional statements. 
+            string userInput = "";
+
+            while (userInput != "exit")
+            {
+                Random random = new Random();
+                int secretNumber = random.Next(1, 11);
+                int guess = 0;
+
+                Console.WriteLine("\nWelcome to the Number Guessing Game!");
+                Console.WriteLine("I am thinking of a number between 1 and 10.");
+
+                while (guess != secretNumber)
+                {
+                    Console.Write("Enter your guess: ");
+
+                    if (int.TryParse(Console.ReadLine(), out guess))
+                    {
+                        if (guess < 1 || guess > 10)
+                        {
+                            Console.WriteLine("Please enter a number between 1 and 10.");
+                        }
+                        else if (guess < secretNumber)
+                        {
+                            Console.WriteLine("Too low! Try again.");
+                        }
+                        else if (guess > secretNumber)
+                        {
+                            Console.WriteLine("Too high! Try again.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Congratulations! You guessed the number!");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Please enter a valid whole number.");
+                        guess = 0;
+                    }
+                }
+
+                Console.WriteLine("\nWould you like to play again?");
+                Console.WriteLine("Type anything to play again or 'exit' to quit.");
+                userInput = Console.ReadLine().ToLower();
+            }
+
+            Console.WriteLine("Thanks for playing!");
+        }
+    }
+
+
+
+
+
+}
+    
+    
 
